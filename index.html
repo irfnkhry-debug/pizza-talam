@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Talam | Tempahan Online</title>
+<style>
+:root{--red:#c92d25;--dark:#241c19;--cream:#fff8ef;--gold:#f2b84b;--muted:#766b65}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#251b18,#513026);color:white;padding:42px 18px 34px;text-align:center}
+.logo{font-size:13px;letter-spacing:4px;color:#ffd88d;font-weight:bold}.hero h1{font-size:clamp(34px,7vw,58px);margin:12px 0 8px;letter-spacing:1px}.hero p{margin:0;color:#f7e9dc;line-height:1.5}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 50px}
+.notice{background:#fff0d4;border:1px solid #f3d49b;border-radius:14px;padding:13px 15px;margin:0 0 22px;line-height:1.5;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid #e3d5c8;background:white;color:var(--dark);padding:11px 16px;border-radius:30px;font-weight:bold;cursor:pointer}
+.tab.active{background:var(--red);color:white;border-color:var(--red)}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:20px 0 14px}
+.section-title h2{margin:0;font-size:24px}.section-title span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.item{background:white;border:1px solid #eee1d5;border-radius:15px;padding:16px;box-shadow:0 4px 14px #3d25100a;display:flex;flex-direction:column;min-height:145px}
+.item h3{margin:0 0 7px;font-size:16px}.item .price{font-weight:bold;color:var(--red);font-size:20px;margin-top:auto;padding:8px 0}
+.item .meta{font-size:12px;color:var(--muted)}
+.addrow{display:flex;gap:8px;align-items:center}.qty{width:62px;padding:9px;border:1px solid #ddd;border-radius:8px}
+.add{flex:1;background:var(--dark);color:white;border:0;border-radius:9px;padding:10px;font-weight:bold;cursor:pointer}.add:hover{background:var(--red)}
+.panel{background:white;border:1px solid #eadfd5;border-radius:16px;padding:18px;margin-top:28px}
+.panel h2{margin:0 0 14px}.cart-empty{color:var(--muted);font-size:14px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0e9e2;font-size:14px}.remove{border:0;background:none;color:var(--red);cursor:pointer;font-weight:bold}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;padding:16px 0}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd1c6;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:#241c19;caret-color:#c92d25;-webkit-text-fill-color:#241c19}
+input::placeholder,textarea::placeholder{color:#8b817a;opacity:1}
+input:focus,textarea:focus,select:focus{outline:2px solid #c92d25;outline-offset:1px}
+textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}
+.whatsapp{width:100%;background:#168b4b;color:white;border:0;padding:16px;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:14px}
+.whatsapp:hover{background:#10743d}.small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:#8b7e75;padding:20px;font-size:12px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.section-title{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="logo">FRESHLY BAKED · PERFECT FOR SHARING</div>
+<h1>🍕 PIZZA TALAM</h1>
+<p>Pelbagai pilihan perisa untuk dinikmati bersama keluarga dan kawan-kawan.</p>
+</div></header>
+<main class="wrap">
+<div class="notice">🍕 <b>Tempahan mudah!</b> Pilih pizza dan kuantiti, masukkan maklumat anda, kemudian hantar pesanan terus ke WhatsApp kami. Harga belum termasuk caj penghantaran (jika ada).</div>
+<div class="tabs" id="tabs">
+<button class="tab active" data-cat="talam">Pizza Talam</button>
+<button class="tab" data-cat="10inci">Pizza 10 Inci</button>
+<button class="tab" data-cat="12inci">Pizza 12 Inci</button>
+</div>
+<div id="menu"></div>
+<section class="panel" id="order">
+<h2>🛒 Pesanan anda</h2>
+<div id="cart"><p class="cart-empty">Belum ada item. Pilih pizza daripada menu di atas.</p></div>
+<div class="total"><span>Jumlah</span><span id="total">RM0.00</span></div>
+<h2 style="margin-top:8px">Maklumat pelanggan</h2>
+<div class="formgrid">
+<div><label for="name">Nama pelanggan *</label><input id="name" placeholder="Nama anda"></div>
+<div><label for="phone">Nombor telefon *</label><input id="phone" type="tel" placeholder="Contoh: 0123456789"></div>
+<div class="full"><label for="method">Kaedah pesanan *</label><select id="method"><option value="">Pilih kaedah</option><option>Self pickup</option><option>Delivery</option></select></div>
+<div class="full"><label for="address">Alamat penghantaran / lokasi pickup</label><textarea id="address" placeholder="Masukkan alamat atau lokasi (jika berkaitan)"></textarea></div>
+<div class="full"><label for="notes">Catatan tambahan</label><textarea id="notes" placeholder="Contoh: masa pilihan, permintaan khas..."></textarea></div>
+</div>
+<button class="whatsapp" onclick="sendOrder()">Hantar pesanan melalui WhatsApp</button>
+<p class="small">* Pesanan hanya dihantar selepas anda menekan butang WhatsApp dan menghantar mesej dalam aplikasi WhatsApp. Sila sahkan ketersediaan, caj penghantaran dan masa tempahan dengan penjual.</p>
+</section>
+</main>
+<footer>© Pizza Talam · Tempahan melalui WhatsApp 011-6207 0119</footer>
+<script>
+const menus = {
+ talam:{title:"Pizza Talam",desc:"Potongan 96 keping · Anggaran untuk 15 orang atau lebih",items:[
+ ["Hawaiian Chicken",87],["B. Blackpepper",89],["Sweet Tangy Beef",89],["Mix Seafood",93],["Peperoni Chicken",92],["Peperoni Beer",96],["T. Thousand Island",88],["BBQ Chicken",95],["Crab Stick Pizza",81],["Korean Chicken",96],["Campo 2 Perisa",105]]},
+ "10inci":{title:"Pizza 10 Inci",desc:"Saiz medium · Bentuk petak · 25 potongan",items:[
+ ["Hawaiian Chicken",30],["Peperoni Chicken",33],["Mix Seafood",34],["BBQ Chicken",32],["T. Thousand Island",32],["Sweet Tangy Beef",33],["B. Blackpepper",33],["Peperoni Beef",35]]},
+ "12inci":{title:"Pizza 12 Inci",desc:"Bentuk petak · 36 potongan · Anggaran untuk 6 orang",items:[
+ ["Hawaiian Chicken",46],["B. Blackpepper",48],["Sweet Tangy Beef",48],["Peperoni Chicken",49],["Peperoni Beef",50],["Mix Seafood",50],["BBQ Chicken",49],["T. Thousand Island",48],["Crab Stick",47]]}
+};
+let cart=[];
+const money=n=>"RM"+n.toFixed(2);
+function renderMenu(cat){
+ const m=menus[cat];document.getElementById("menu").innerHTML=
+ `<div class="section-title"><h2>${m.title}</h2><span>${m.desc}</span></div><div class="grid">`+
+ m.items.map((it,i)=>`<article class="item"><h3>${it[0]}</h3><div class="meta">${m.title}</div><div class="price">${money(it[1])}</div><div class="addrow"><input class="qty" type="number" min="1" value="1" id="q-${cat}-${i}" aria-label="Kuantiti ${it[0]}"><button class="add" onclick="addItem('${cat}',${i})">Tambah</button></div></article>`).join("")+"</div>";
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderMenu(b.dataset.cat)}));
+function addItem(cat,i){const it=menus[cat].items[i],q=Math.max(1,parseInt(document.getElementById(`q-${cat}-${i}`).value)||1),key=cat+"-"+i;const found=cart.find(x=>x.key===key);if(found)found.qty+=q;else cart.push({key,cat,name:it[0],price:it[1],qty:q});renderCart();}
+function removeItem(key){cart=cart.filter(x=>x.key!==key);renderCart();}
+function renderCart(){const el=document.getElementById("cart");if(!cart.length)el.innerHTML='<p class="cart-empty">Belum ada item. Pilih pizza daripada menu di atas.</p>';else el.innerHTML=cart.map(x=>`<div class="cart-line"><div><b>${x.name}</b><br><span style="color:#766b65">${menus[x.cat].title} · ${x.qty} × ${money(x.price)}</span></div><div style="text-align:right"><b>${money(x.qty*x.price)}</b><br><button class="remove" onclick="removeItem('${x.key}')">Buang</button></div></div>`).join("");document.getElementById("total").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));}
+function sendOrder(){
+ if(!cart.length){alert("Sila pilih sekurang-kurangnya satu pizza.");return}
+ const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),method=document.getElementById("method").value,address=document.getElementById("address").value.trim(),notes=document.getElementById("notes").value.trim();
+ if(!name||!phone||!method){alert("Sila isi nama, nombor telefon dan kaedah pesanan.");return}
+ const lines=cart.map(x=>`- ${x.name} (${menus[x.cat].title}) x${x.qty} = ${money(x.qty*x.price)}`).join("\n");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const msg=`🍕 *TEMPAHAN PIZZA TALAM*\n\nNama: ${name}\nNo. telefon: ${phone}\nKaedah: ${method}\n\n*Pesanan:*\n${lines}\n\n*Jumlah: ${money(total)}*\n\nLokasi/Alamat: ${address||"Belum dinyatakan"}\nCatatan: ${notes||"-"}\n\nMohon sahkan tempahan, caj penghantaran dan masa yang tersedia. Terima kasih!`;
+ const whatsappNumber="601162070119"; // 011 6207 0119 dalam format antarabangsa
+ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg),"_blank");
+}
+renderMenu("talam");renderCart();
+</script>
+</body></html>
